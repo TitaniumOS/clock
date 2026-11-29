@@ -34,8 +34,8 @@ using namespace cutefish::ui;
 using namespace std::chrono_literals;
 
 // Every catalog in po/, and English for the source text.
-static const char* const kLanguages[] = {"en", "cs", "de", "es", "fr", "id", "it", "ja", "ko",
-                                         "ms", "pl", "pt_BR", "ru", "vi", "zh_CN", "zh_HK", "zh_TW"};
+static const char* const kLanguages[] = {"en", "cs", "de", "es", "fr", "id", "it", "ja", "ko", "ms",
+                                         "nl", "pl", "pt_BR", "ru", "tr", "uk", "vi", "zh_CN", "zh_HK", "zh_TW"};
 
 // Zones a day apart and at a quarter and a half hour, so the cards show
 // every kind of caption from anywhere.
