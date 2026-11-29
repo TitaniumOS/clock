@@ -10,6 +10,7 @@
 #include "timers/wheel.h"
 
 #include "base/i18n.h"
+#include "base/locale.h"
 #include "base/settings.h"
 #include "ui/application.h"
 #include "ui/combo_box.h"
@@ -22,6 +23,7 @@
 #include <chrono>
 #include <cmath>
 #include <cstdio>
+#include <ctime>
 #include <filesystem>
 #include <string>
 #include <vector>
@@ -190,7 +192,7 @@ TEST_P(FitTest, EveryPageWithContent)
     running.label = "Tea";
     running.durationMs = 330000;
     running.endsAtMs = nowMs + 300000;
-    store.setTimer(running);
+    running.id = store.setTimer(running);
     RunningTimer paused;
     paused.label = "Eggs";
     paused.durationMs = 600000;
@@ -200,7 +202,7 @@ TEST_P(FitTest, EveryPageWithContent)
     finished.label = "Bread";
     finished.durationMs = 60000;
     finished.endsAtMs = nowMs - 5000;
-    store.setTimer(finished);
+    finished.id = store.setTimer(finished);
 
     WindowFixture fixture(1, {style::windowWidth, style::windowHeight}, &dir);
     auto time = now;
@@ -240,6 +242,34 @@ TEST_P(FitTest, EveryPageWithContent)
 
     showTab(fixture, Tab::Timers);
     check("timers", fixture);
+    // The end times at every hour, on both clocks.
+    for (const bool twentyFourHour : {false, true}) {
+        base::RegionalPreferences preferences;
+        preferences.twentyFourHour = twentyFourHour;
+        base::Locale::setSystemPreferences(preferences);
+        base::Locale::reloadSystem();
+        for (int hour = 0; hour < 24; ++hour) {
+            const time_t seconds = time_t(nowMs / 1000);
+            tm local{};
+            localtime_r(&seconds, &local);
+            local.tm_hour = hour;
+            local.tm_min = 58;
+            local.tm_sec = 0;
+            local.tm_isdst = -1;
+            const int64_t endsAtMs = int64_t(mktime(&local)) * 1000;
+            running.endsAtMs = endsAtMs;
+            store.setTimer(running);
+            finished.endsAtMs = endsAtMs - 24 * 3600 * 1000;
+            store.setTimer(finished);
+            time = std::chrono::sys_time<std::chrono::milliseconds>(std::chrono::milliseconds(endsAtMs - 60000));
+            fixture.window->context().emitTick();
+            check("timers ending at " + std::to_string(hour) + ":58" + (twentyFourHour ? " (24-hour)" : ""), fixture);
+        }
+    }
+    base::Locale::setSystemPreferences(std::nullopt);
+    base::Locale::reloadSystem();
+    time = now;
+    fixture.window->context().emitTick();
     fixture.window->page(Tab::Timers)->newItem();
     EXPECT_TRUE(TestDriver::waitFor([&] {
         fixture.driver.layout();

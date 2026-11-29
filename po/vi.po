@@ -286,7 +286,7 @@ msgstr "Xong"
 #: src/timers/timercard.cpp
 #, python-brace-format
 msgid "Ended {time}"
-msgstr "Đã kết thúc lúc {time}"
+msgstr "Đã kết thúc {time}"
 
 #: src/timers/timercard.cpp
 msgid "Paused"

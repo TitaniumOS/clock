@@ -286,7 +286,7 @@ msgstr "Selesai"
 #: src/timers/timercard.cpp
 #, python-brace-format
 msgid "Ended {time}"
-msgstr "Berakhir pukul {time}"
+msgstr "Selesai {time}"
 
 #: src/timers/timercard.cpp
 msgid "Paused"
@@ -295,7 +295,7 @@ msgstr "Dijeda"
 #: src/timers/timercard.cpp
 #, python-brace-format
 msgid "Ends {time}"
-msgstr "Berakhir pukul {time}"
+msgstr "Berakhir {time}"
 
 #: src/timers/timercard.cpp
 msgid "Dismiss"

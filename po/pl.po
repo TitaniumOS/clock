@@ -300,7 +300,7 @@ msgstr "Gotowe"
 #: src/timers/timercard.cpp
 #, python-brace-format
 msgid "Ended {time}"
-msgstr "Zakończono o {time}"
+msgstr "Skończono o {time}"
 
 #: src/timers/timercard.cpp
 msgid "Paused"
