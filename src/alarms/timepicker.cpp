@@ -6,10 +6,10 @@
 #include "timers/wheel.h"
 
 #include <base/locale.h>
+#include <base/strings.h>
 
 #include "ui/window.h"
 
-#include <cctype>
 #include <chrono>
 #include <utility>
 #include <string>
@@ -99,7 +99,7 @@ bool TimePicker::typed(const KeyEvent& event)
 {
     if (event.text.size() != 1 || (event.modifiers & ~ShiftModifier))
         return false;
-    const char c = char(std::tolower(static_cast<unsigned char>(event.text[0])));
+    const char c = cutefish::base::strings::toAsciiLower(event.text[0]);
     if (m_twelveHour && (c == 'a' || c == 'p')) {
         m_wheels->setValue(Half, c == 'p' ? 1 : 0, true);
         if (onChanged)
