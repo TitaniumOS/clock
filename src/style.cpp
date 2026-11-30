@@ -3,8 +3,8 @@
 
 #include "style.h"
 
-using cutefish::ui::Color;
-using cutefish::ui::Theme;
+using titanium::ui::Color;
+using titanium::ui::Theme;
 
 namespace clockapp::style {
 
@@ -45,12 +45,12 @@ Color accent()
 
 Color green()
 {
-    return cutefish::ui::accent::green;
+    return titanium::ui::accent::green;
 }
 
 Color red()
 {
-    return cutefish::ui::accent::red;
+    return titanium::ui::accent::red;
 }
 
 } // namespace clockapp::style

@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <cmath>
 
-using cutefish::ui::Color;
+using titanium::ui::Color;
 
 namespace clockapp::world {
 
