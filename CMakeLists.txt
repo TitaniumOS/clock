@@ -78,6 +78,10 @@ titanium_add_translations(titanium-clock SOURCES src
     DESKTOP_FILES titanium-clock.desktop src/service/titanium-clock-alarms.desktop)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/titanium-clock.desktop DESTINATION ${CMAKE_INSTALL_DATADIR}/applications)
 
+# The application's AppStream metainfo, so the software catalog
+# (the App Store) describes it.
+install(FILES org.titanium.clock.metainfo.xml DESTINATION ${CMAKE_INSTALL_DATADIR}/metainfo)
+
 if(BUILD_TESTING)
     add_subdirectory(tests)
 endif()
